@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          gh release download "$TAG" --pattern 'TransferRUSH-1.0.0-web.zip' --dir dist --clobber
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'TransferRUSH-1.0.0-web.zip' --dir dist --clobber
           ls -lh dist
 
       - name: Unpack for Pages
