@@ -1,5 +1,7 @@
 # TRANSFER RUSH — Web hosting
 
+**Play:** <https://yamasite.github.io/commute-worlds-web/>
+
 Public GitHub Pages hosting repository for the **换乘 TRANSFER RUSH** Web build.
 The source code stays in the private `yamasite/commute-worlds-godot` repository.
 
