@@ -1,8 +1,8 @@
 name: Deploy web to Pages
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - name: Download the Web release asset
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name || 'web-v1.0.0' }}
+          TAG: web-v1.0.0
         run: |
           set -euo pipefail
           mkdir -p dist
