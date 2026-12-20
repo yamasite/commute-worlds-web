@@ -20,24 +20,30 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      QUALITY_TAG: web-v1.1.0
+      LITE_TAG: web-v1.0.0-lite
     steps:
-      - name: Download the Web release asset
+      - name: Download the Quality and Lite Web release assets
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: web-v1.0.0-lite
         run: |
           set -euo pipefail
-          mkdir -p dist
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'TransferRUSH-1.0.0-web-lite.zip' --dir dist --clobber
-          ls -lh dist
+          mkdir -p dist/quality dist/lite
+          gh release download "$QUALITY_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'TransferRUSH-1.0.0-web-quality.zip' --dir dist/quality --clobber
+          gh release download "$LITE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'TransferRUSH-1.0.0-web-lite.zip' --dir dist/lite --clobber
+          ls -lh dist/quality dist/lite
 
       - name: Unpack for Pages
         run: |
           set -euo pipefail
-          mkdir -p site
-          unzip -q dist/TransferRUSH-1.0.0-web-lite.zip -d site
+          mkdir -p site/lite
+          unzip -q dist/quality/TransferRUSH-1.0.0-web-quality.zip -d site
+          unzip -q dist/lite/TransferRUSH-1.0.0-web-lite.zip -d site/lite
           test -f site/index.html
           test -f site/index.pck
+          test -f site/lite/index.html
+          test -f site/lite/index.pck
           touch site/.nojekyll
           du -sh site
 
