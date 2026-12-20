@@ -1,0 +1,49 @@
+name: Deploy web to Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the Web release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || 'web-v1.0.0' }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh release download "$TAG" --pattern 'TransferRUSH-1.0.0-web.zip' --dir dist --clobber
+          ls -lh dist
+
+      - name: Unpack for Pages
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          unzip -q dist/TransferRUSH-1.0.0-web.zip -d site
+          test -f site/index.html
+          test -f site/index.pck
+          touch site/.nojekyll
+          du -sh site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
