@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p site
-          unzip -q dist/TransferRUSH-1.0.0-web.zip -d site
+          unzip -q dist/TransferRUSH-1.0.0-web-lite.zip -d site
           test -f site/index.html
           test -f site/index.pck
           touch site/.nojekyll
