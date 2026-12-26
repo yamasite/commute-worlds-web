@@ -13,11 +13,13 @@ build is kept under `/lite/` for slow connections.
 
 | Release | Asset | Pages path |
 |---|---|---|
-| `web-v1.1.0` (Quality, default) | `TransferRUSH-1.0.0-web-quality.zip` (127.1 MiB) | `/` |
-| `web-v1.0.0-lite` (Lite) | `TransferRUSH-1.0.0-web-lite.zip` (51.2 MiB) | `/lite/` |
+| `web-v1.1.1` (Quality, default; lighting fix) | `TransferRUSH-1.0.0-web-quality.zip` (127.1 MiB) | `/` |
+| `web-v1.1.1-lite` (Lite; lighting fix) | `TransferRUSH-1.0.0-web-lite.zip` (51.2 MiB) | `/lite/` |
 | `web-v1.0.0` (original full-size, rollback) | `TransferRUSH-1.0.0-web.zip` | not deployed |
 
-The workflow downloads both deployed release assets, unpacks Quality into `site/` and
+Both releases include the Web night-lighting fix: landmark emission is scaled by 0.2 only
+under Godot GL Compatibility, restoring Dotonbori night contrast while desktop Forward+
+stays unchanged. The workflow downloads both deployed release assets, unpacks Quality into `site/` and
 Lite into `site/lite/`, checks both index/pck pairs, adds `.nojekyll`, and deploys with
 GitHub Pages (Actions deployment). Both are non-threaded Godot Web exports, so they
 need no COOP/COEP headers. Pages serves gzip.
