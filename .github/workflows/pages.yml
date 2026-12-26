@@ -21,8 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     env:
-      QUALITY_TAG: web-v1.1.1
-      LITE_TAG: web-v1.1.1-lite
+      QUALITY_TAG: web-v1.2.0
+      LITE_TAG: web-v1.2.0-lite
     steps:
       - name: Download the Quality and Lite Web release assets
         env:
