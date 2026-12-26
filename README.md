@@ -1,7 +1,7 @@
 # TRANSFER RUSH — Web hosting
 
-**Play (Quality, 132.2 MiB pck):** <https://yamasite.github.io/commute-worlds-web/>
-**Lite (46.3 MiB pck, softer textures):** <https://yamasite.github.io/commute-worlds-web/lite/>
+**Play (Quality, 136.8 MiB pck):** <https://yamasite.github.io/commute-worlds-web/>
+**Lite (50.9 MiB pck, softer textures):** <https://yamasite.github.io/commute-worlds-web/lite/>
 
 Public GitHub Pages hosting repository for the **换乘 TRANSFER RUSH** Web build.
 The source code stays in the private `yamasite/commute-worlds-godot` repository.
@@ -10,7 +10,7 @@ The UI is available in Simplified Chinese and English (press U; the choice is sa
 and the voice language stays separate on L (Chinese / Japanese / Korean).
 The default Quality build keeps the original 2560x1440 postcards, 1920x1080 backdrops,
 shop signs and portraits; landmark/runner textures are 2048px VRAM-compressed and the
-remaining textures are 512px. Its `index.pck` is 132.2 MiB. The earlier 46.3 MiB Lite
+remaining textures are 512px. Its `index.pck` is 136.8 MiB. The 50.9 MiB Lite
 build is kept under `/lite/` for slow connections.
 
 | Release | Asset | Pages path |
